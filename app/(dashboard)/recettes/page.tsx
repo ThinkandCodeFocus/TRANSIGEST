@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo, useEffect } from "react"
+import { Suspense, useState, useMemo, useEffect } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import {
   Search,
@@ -124,7 +124,7 @@ function getStatusBadge(statut: Recette["statut"]) {
   return <Badge className={styles[statut]}>{statut}</Badge>
 }
 
-export default function RecettesPage() {
+function RecettesPageContent() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const [recettes, setRecettes] = useState<Recette[]>(recettesData)
@@ -625,5 +625,19 @@ export default function RecettesPage() {
         </Card>
       </div>
     </div>
+  )
+}
+
+export default function RecettesPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center">
+          <Spinner className="h-6 w-6" />
+        </div>
+      }
+    >
+      <RecettesPageContent />
+    </Suspense>
   )
 }

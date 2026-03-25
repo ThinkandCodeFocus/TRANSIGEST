@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { Suspense, useState, useEffect } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import {
   Search,
@@ -116,7 +116,7 @@ function getStatusBadge(statut: Vehicule["statut"]) {
   }
 }
 
-export default function VehiculesPage() {
+function VehiculesPageContent() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const [vehicules, setVehicules] = useState<Vehicule[]>(vehiculesData)
@@ -698,5 +698,13 @@ export default function VehiculesPage() {
         </Card>
       </div>
     </div>
+  )
+}
+
+export default function VehiculesPage() {
+  return (
+    <Suspense fallback={<div className="flex min-h-screen items-center justify-center">Chargement...</div>}>
+      <VehiculesPageContent />
+    </Suspense>
   )
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { Suspense, useState, useEffect } from "react"
 import { useSearchParams, useRouter } from "next/navigation"
 import {
   Search,
@@ -122,7 +122,7 @@ function getTypeBadge(type: Maintenance["type"]) {
   return <Badge className={styles[type]}>{type}</Badge>
 }
 
-export default function MaintenancePage() {
+function MaintenancePageContent() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const [maintenances, setMaintenances] = useState<Maintenance[]>(maintenanceData)
@@ -630,5 +630,19 @@ export default function MaintenancePage() {
         </Card>
       </div>
     </div>
+  )
+}
+
+export default function MaintenancePage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center">
+          <Spinner className="h-6 w-6" />
+        </div>
+      }
+    >
+      <MaintenancePageContent />
+    </Suspense>
   )
 }
